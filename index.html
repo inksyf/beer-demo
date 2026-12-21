@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>月見坂ブルワリー</title>
+<meta name="description" content="坂の途中の小さなクラフトビール醸造所、月見坂ブルワリーの紹介ページです。">
+<style>
+  :root {
+    --sky: #0b5fcc;
+    --ink: #0d1f45;
+    --sun: #ffd21f;
+    --coral: #ff6f59;
+    --mint: #5fd9b0;
+    --white: #fff;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--white);
+    color: var(--ink);
+    font-family: "Hiragino Kaku Gothic ProN", "BIZ UDPGothic", "Yu Gothic", Meiryo, sans-serif;
+    line-height: 1.8;
+    word-break: auto-phrase;
+  }
+  a { color: inherit; }
+  a:focus-visible { outline: 3px solid var(--sun); outline-offset: 4px; }
+  h1, h2, h3, dt { font-weight: 900; line-height: 1.25; }
+  h1, h2, h3, p, dl, dd { margin: 0; }
+  .wrap { max-width: 68rem; margin: 0 auto; padding: 0 1.5rem; }
+
+  /* 青空とステージ */
+  header { background: var(--sky); color: var(--white); overflow: hidden; }
+  nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.75rem;
+    margin: 0;
+    padding: 1.25rem 0;
+    list-style: none;
+    font-weight: 700;
+  }
+  nav a { display: inline-block; padding: 0.25rem 0; text-decoration: none; }
+  nav a:hover { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 0.4em; }
+  h1 {
+    padding: 2.5rem 0 1.5rem;
+    font-size: clamp(3rem, 16vw, 9.5rem);
+    line-height: 1.05;
+    transform: rotate(-4deg);
+    transform-origin: left bottom;
+  }
+  h1 span { display: block; }
+  h1 span + span { color: var(--sun); }
+  .scene { display: block; overflow: visible; width: 100%; height: clamp(15rem, 36vw, 30rem); }
+  .crowd g { animation: hop 0.9s ease-in-out infinite alternate; }
+  .crowd g:nth-child(even) { animation-delay: -0.9s; }
+  @keyframes hop { to { transform: translateY(-12px); } }
+
+  h2 { font-size: clamp(2.25rem, 7vw, 4rem); }
+
+  /* 紹介 */
+  #about { background: var(--ink); color: var(--white); padding: 3.5rem 0 5rem; }
+  #about .wrap { display: grid; gap: 1.5rem 3rem; }
+  #about p + p { margin-top: 1rem; }
+  #about p { max-width: 36em; font-size: 1.0625rem; }
+
+  /* ビール：出演者一覧のように */
+  #beers { background: var(--sun); padding-top: 4.5rem; }
+  #beers h2 { padding-bottom: 2rem; }
+  .act { background: var(--bg); }
+  .act .wrap {
+    display: grid;
+    grid-template-columns: 5rem 1fr;
+    gap: 1.25rem;
+    align-items: center;
+    padding-top: 2rem;
+    padding-bottom: 2rem;
+  }
+  .act svg { width: 100%; height: auto; }
+  .act h3 { font-size: clamp(3rem, 13vw, 8rem); line-height: 1.1; }
+  .act .style { font-weight: 700; }
+  .act .price { font-weight: 700; }
+  .act .note { max-width: 30em; }
+  .act.dark { color: var(--white); }
+  /* 好み診断 */
+  #quiz { background: var(--sky); color: var(--white); padding: 4.5rem 0 5rem; }
+  #quiz h3 { font-size: clamp(1.875rem, 6vw, 3.25rem); }
+  #quiz .lead { margin-top: 0.75rem; }
+  #quiz fieldset { margin: 2.5rem 0 0; padding: 0; border: 0; min-width: 0; }
+  #quiz legend { padding: 0; font-size: 1.25rem; font-weight: 900; line-height: 1.5; }
+  .choices { margin-top: 0.75rem; display: grid; gap: 0.75rem; }
+  .choices label {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: 4rem;
+    padding: 0.75rem 1rem;
+    background: var(--white);
+    color: var(--ink);
+    font-weight: 700;
+    line-height: 1.5;
+    cursor: pointer;
+  }
+  .choices input { flex: none; width: 1.25rem; height: 1.25rem; margin: 0 0.75rem 0 0; accent-color: var(--ink); }
+  .choices label:hover { background: #dcebff; }
+  .choices label:has(:checked) { background: var(--sun); }
+  .choices label:has(:focus-visible) { outline: 3px solid var(--white); outline-offset: 3px; }
+  #quiz button {
+    margin-top: 2.5rem;
+    padding: 0.9rem 2.5rem;
+    border: 0;
+    background: var(--coral);
+    color: var(--ink);
+    font: inherit;
+    font-size: 1.125rem;
+    font-weight: 900;
+    cursor: pointer;
+  }
+  #quiz button:hover { background: var(--sun); }
+  #quiz button:focus-visible { outline: 3px solid var(--white); outline-offset: 3px; }
+  #result {
+    margin-top: 2.5rem;
+    padding: 2rem 1.5rem;
+    background: var(--bg);
+    color: var(--ink);
+    display: grid;
+    grid-template-columns: 5rem 1fr;
+    gap: 1.25rem;
+    align-items: center;
+    scroll-margin: 1.5rem;
+  }
+  #result[hidden] { display: none; }
+  #result.dark { color: var(--white); }
+  #result:focus { outline: none; }
+  #result svg { width: 100%; height: auto; }
+  #result .name { font-size: clamp(2.5rem, 11vw, 5rem); font-weight: 900; line-height: 1.2; }
+  #result a { display: inline-block; margin-top: 0.75rem; font-weight: 700; }
+
+
+  /* よくある質問 */
+  #faq { padding: 5rem 0; }
+  #faq dl { margin-top: 2.5rem; display: grid; gap: 2.25rem 3.5rem; }
+  #faq dt { font-size: 1.25rem; line-height: 1.5; }
+  #faq dd { margin-top: 0.5rem; }
+
+  .nowrap { white-space: nowrap; }
+  .tel { display: inline-block; padding: 0.25rem 0; font-weight: 700; white-space: nowrap; }
+
+  /* アクセス：入場チケット */
+  #access { background: var(--mint); padding: 5rem 0; }
+  .ticket { margin-top: 2.5rem; background: var(--white); display: grid; }
+  .ticket > div { padding: 2rem 1.5rem; }
+  .ticket > div + div { border-top: 4px dashed var(--mint); }
+  .ticket dd { margin: 0.25rem 0 1.5rem; }
+  .ticket dd:last-child { margin-bottom: 0; }
+  .ticket .big { font-size: 1.375rem; font-weight: 700; line-height: 1.6; }
+
+  footer { background: var(--ink); color: var(--white); padding: 2rem 0; font-size: 0.875rem; }
+
+  @media (min-width: 48rem) {
+    #about .wrap { grid-template-columns: 1fr 2fr; }
+    .act .wrap { grid-template-columns: 8rem minmax(0, 1.1fr) minmax(0, 1fr); gap: 2.5rem; }
+    .choices { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    #result { grid-template-columns: 8rem 1fr; gap: 2.5rem; padding: 2.5rem; }
+    #faq dl { grid-template-columns: 1fr 1fr; }
+    .ticket { grid-template-columns: 1.4fr 1fr; }
+    .ticket > div { padding: 2.75rem; }
+    .ticket > div + div { border-top: 0; border-left: 4px dashed var(--mint); }
+  }
+  @media (max-width: 47.99rem) {
+    .choices { gap: 0.5rem; }
+    .choices label { min-height: 3.25rem; }
+    .act svg { grid-row: 1 / 3; }
+    nav ul { column-gap: 0.9rem; font-size: 0.9375rem; }
+    .ticket .big { font-size: 1.1875rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .crowd g { animation: none; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+  <nav aria-label="ページ内">
+    <ul>
+      <li><a href="#about">紹介</a></li>
+      <li><a href="#beers">ビール</a></li>
+      <li><a href="#quiz">診断</a></li>
+      <li><a href="#faq">よくある質問</a></li>
+      <li><a href="#access">アクセス</a></li>
+    </ul>
+  </nav>
+  <h1><span>月見坂</span><span>ブルワリー</span></h1>
+  </div>
+  <svg class="scene" viewBox="0 0 1200 500" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <circle cx="905" cy="170" r="120" fill="#ffd21f"/>
+    <path d="M0 330L190 170L330 285L450 210L640 340L860 220L1010 310L1200 190V500H0z" fill="#2f86ea"/>
+    <path d="M0 370Q300 280 620 360T1200 330V500H0z" fill="#5fd9b0"/>
+    <path d="M400 400V215M800 400V215" stroke="#fff" stroke-width="12"/>
+    <path d="M425 230H775V400H425z" fill="#0d1f45"/>
+    <path d="M485 230L545 400H425zM715 230L775 400H655zM600 230L680 400H520z" fill="#ffd21f" opacity=".35"/>
+    <path d="M365 235Q600 30 835 235z" fill="#ff6f59"/>
+    <path d="M522 235Q560 130 600 132Q640 130 678 235z" fill="#fff"/>
+    <path d="M-10 60Q210 215 430 190" fill="none" stroke="#fff" stroke-width="3"/><path d="M-2 65L31 87L14 110z" fill="#ffd21f"/><path d="M46 96L80 116L63 140z" fill="#ff6f59"/><path d="M95 123L129 140L112 165z" fill="#fff"/><path d="M144 146L178 159L161 187z" fill="#5fd9b0"/><path d="M192 164L227 174L210 203z" fill="#ffd21f"/><path d="M241 178L275 185L258 215z" fill="#ff6f59"/><path d="M290 187L324 191L307 223z" fill="#fff"/><path d="M339 192L373 193L356 227z" fill="#5fd9b0"/><path d="M388 193L422 190L405 225z" fill="#ffd21f"/>
+    <path d="M770 190Q990 215 1210 60" fill="none" stroke="#fff" stroke-width="3"/><path d="M777 190L811 193L794 225z" fill="#ffd21f"/><path d="M826 193L860 192L843 227z" fill="#ff6f59"/><path d="M875 191L909 187L892 223z" fill="#fff"/><path d="M924 185L958 178L941 215z" fill="#5fd9b0"/><path d="M972 174L1007 164L990 203z" fill="#ffd21f"/><path d="M1021 159L1056 146L1038 187z" fill="#ff6f59"/><path d="M1070 140L1104 123L1087 165z" fill="#fff"/><path d="M1119 116L1153 96L1136 140z" fill="#5fd9b0"/><path d="M1168 87L1202 65L1185 110z" fill="#ffd21f"/>
+    <g class="crowd" fill="#0d1f45">
+      <g><circle cx="-20" cy="428" r="21"/><path d="M-56 540V480q0-26 26-26h20q26 0 26 26V540z"/><path d="M6 474L16 394" stroke="#0d1f45" stroke-width="13" stroke-linecap="round"/><path d="M29 362h11v20h-11" fill="none" stroke="#fff" stroke-width="5"/><rect x="2" y="356" width="28" height="36" rx="3" fill="#ffb01f"/><rect x="-1" y="348" width="34" height="13" rx="6.5" fill="#fff"/></g>
+      <g><circle cx="49" cy="442" r="21"/><path d="M13 540V494q0-26 26-26h20q26 0 26 26V540z"/><path d="M75 488L85 408" stroke="#0d1f45" stroke-width="13" stroke-linecap="round"/></g>
+      <g><circle cx="118" cy="456" r="21"/><path d="M82 540V508q0-26 26-26h20q26 0 26 26V540z"/><path d="M144 502L154 422" stroke="#0d1f45" stroke-width="13" stroke-linecap="round"/><path d="M167 390h11v20h-11" fill="none" stroke="#fff" stroke-width="5"/><rect x="140" y="384" width="28" height="36" rx="3" fill="#ffb01f"/><rect x="137" y="376" width="34" height="13" rx="6.5" fill="#fff"/></g>
+      <g><circle cx="187" cy="435" r="21"/><path d="M151 540V487q0-26 26-26h20q26 0 26 26V540z"/><path d="M213 481L223 401" stroke="#0d1f45" stroke-width="13" stroke-linecap="round"/><path d="M236 369h11v20h-11" fill="none" stroke="#fff" stroke-width="5"/><rect x="209" y="363" width="28" height="36" rx="3" fill="#ffb01f"/><rect x="206" y="355" width="34" height="13" rx="6.5" fill="#fff"/></g>
+      <g><circle cx="256" cy="449" r="21"/><path d="M220 540V501q0-26 26-26h20q26 0 26 26V540z"/><path d="M282 495L292 415" stroke="#0d1f45" stroke-width="13" stroke-linecap="round"/></g>
+      <g><circle cx="325" cy="428" r="21"/><path d="M289 540V480q0-26 26-26h20q26 0 26 26V540z"/><path d="M351 474L361 394" stroke="#0d1f45" stroke-width="13" stroke-linecap="round"/><path d="M374 362h11v20h-11" fill="none" stroke="#fff" stroke-width="5"/><rect x="347" y="356" width="28" height="36" rx="3" fill="#ffb01f"/><rect x="344" y="348" width="34" height="13" rx="6.5" fill="#fff"/></g>
+      <g><circle cx="394" cy="442" r="21"/><path d="M358 540V494q0-26 26-26h20q26 0 26 26V540z"/><path d="M420 488L430 408" stroke="#0d1f45" stroke-width="13" stroke-linecap="round"/><path d="M443 376h11v20h-11" fill="none" stroke="#fff" stroke-width="5"/><rect x="416" y="370" width="28" height="36" rx="3" fill="#ffb01f"/><rect x="413" y="362" width="34" height="13" rx="6.5" fill="#fff"/></g>
+      <g><circle cx="463" cy="456" r="21"/><path d="M427 540V508q0-26 26-26h20q26 0 26 26V540z"/><path d="M489 502L499 422" stroke="#0d1f45" stroke-width="13" stroke-linecap="round"/></g>
+      <g><circle cx="532" cy="435" r="21"/><path d="M496 540V487q0-26 26-26h20q26 0 26 26V540z"/><path d="M558 481L568 401" stroke="#0d1f45" stroke-width="13" stroke-linecap="round"/><path d="M581 369h11v20h-11" fill="none" stroke="#fff" stroke-width="5"/><rect x="554" y="363" width="28" height="36" rx="3" fill="#ffb01f"/><rect x="551" y="355" width="34" height="13" rx="6.5" fill="#fff"/></g>
+      <g><circle cx="601" cy="449" r="21"/><path d="M565 540V501q0-26 26-26h20q26 0 26 26V540z"/><path d="M627 495L637 415" stroke="#0d1f45" stroke-width="13" stroke-linecap="round"/><path d="M650 383h11v20h-11" fill="none" stroke="#fff" stroke-width="5"/><rect x="623" y="377" width="28" height="36" rx="3" fill="#ffb01f"/><rect x="620" y="369" width="34" height="13" rx="6.5" fill="#fff"/></g>
+      <g><circle cx="670" cy="428" r="21"/><path d="M634 540V480q0-26 26-26h20q26 0 26 26V540z"/><path d="M696 474L706 394" stroke="#0d1f45" stroke-width="13" stroke-linecap="round"/></g>
+      <g><circle cx="739" cy="442" r="21"/><path d="M703 540V494q0-26 26-26h20q26 0 26 26V540z"/><path d="M765 488L775 408" stroke="#0d1f45" stroke-width="13" stroke-linecap="round"/><path d="M788 376h11v20h-11" fill="none" stroke="#fff" stroke-width="5"/><rect x="761" y="370" width="28" height="36" rx="3" fill="#ffb01f"/><rect x="758" y="362" width="34" height="13" rx="6.5" fill="#fff"/></g>
+      <g><circle cx="808" cy="456" r="21"/><path d="M772 540V508q0-26 26-26h20q26 0 26 26V540z"/><path d="M834 502L844 422" stroke="#0d1f45" stroke-width="13" stroke-linecap="round"/><path d="M857 390h11v20h-11" fill="none" stroke="#fff" stroke-width="5"/><rect x="830" y="384" width="28" height="36" rx="3" fill="#ffb01f"/><rect x="827" y="376" width="34" height="13" rx="6.5" fill="#fff"/></g>
+      <g><circle cx="877" cy="435" r="21"/><path d="M841 540V487q0-26 26-26h20q26 0 26 26V540z"/><path d="M903 481L913 401" stroke="#0d1f45" stroke-width="13" stroke-linecap="round"/></g>
+      <g><circle cx="946" cy="449" r="21"/><path d="M910 540V501q0-26 26-26h20q26 0 26 26V540z"/><path d="M972 495L982 415" stroke="#0d1f45" stroke-width="13" stroke-linecap="round"/><path d="M995 383h11v20h-11" fill="none" stroke="#fff" stroke-width="5"/><rect x="968" y="377" width="28" height="36" rx="3" fill="#ffb01f"/><rect x="965" y="369" width="34" height="13" rx="6.5" fill="#fff"/></g>
+      <g><circle cx="1015" cy="428" r="21"/><path d="M979 540V480q0-26 26-26h20q26 0 26 26V540z"/><path d="M1041 474L1051 394" stroke="#0d1f45" stroke-width="13" stroke-linecap="round"/><path d="M1064 362h11v20h-11" fill="none" stroke="#fff" stroke-width="5"/><rect x="1037" y="356" width="28" height="36" rx="3" fill="#ffb01f"/><rect x="1034" y="348" width="34" height="13" rx="6.5" fill="#fff"/></g>
+      <g><circle cx="1084" cy="442" r="21"/><path d="M1048 540V494q0-26 26-26h20q26 0 26 26V540z"/><path d="M1110 488L1120 408" stroke="#0d1f45" stroke-width="13" stroke-linecap="round"/></g>
+      <g><circle cx="1153" cy="456" r="21"/><path d="M1117 540V508q0-26 26-26h20q26 0 26 26V540z"/><path d="M1179 502L1189 422" stroke="#0d1f45" stroke-width="13" stroke-linecap="round"/><path d="M1202 390h11v20h-11" fill="none" stroke="#fff" stroke-width="5"/><rect x="1175" y="384" width="28" height="36" rx="3" fill="#ffb01f"/><rect x="1172" y="376" width="34" height="13" rx="6.5" fill="#fff"/></g>
+      <g><circle cx="1222" cy="435" r="21"/><path d="M1186 540V487q0-26 26-26h20q26 0 26 26V540z"/><path d="M1248 481L1258 401" stroke="#0d1f45" stroke-width="13" stroke-linecap="round"/><path d="M1271 369h11v20h-11" fill="none" stroke="#fff" stroke-width="5"/><rect x="1244" y="363" width="28" height="36" rx="3" fill="#ffb01f"/><rect x="1241" y="355" width="34" height="13" rx="6.5" fill="#fff"/></g>
+    </g>
+  </svg>
+</header>
+
+<main>
+  <section id="about">
+    <div class="wrap">
+    <h2>紹介</h2>
+    <div>
+    <p>月見坂ブルワリーは、坂の途中にある小さなクラフトビール醸造所です。古い米蔵を直した建物で、3人のスタッフがビールを造っています。</p>
+    <p>定番は4種類。仕込みから瓶詰めまで、すべてこの蔵で行います。併設のタップルームでは、タンクを眺めながらできたてを飲めます。</p>
+  </div>
+    </div>
+  </section>
+
+  <section id="beers">
+    <div class="wrap"><h2>ビール</h2></div>
+
+    <div id="yoinokuchi" class="act" style="--bg: #ffd21f">
+      <div class="wrap">
+        <svg viewBox="0 0 100 130" aria-hidden="true"><path d="M14 24H86L76 126H24z" fill="#fff"/><path d="M20 42H80L72 120H28z" fill="#f08a00"/><path d="M8 32a14 14 0 0 1 16-18a18 18 0 0 1 32-4a16 16 0 0 1 24 8a12 12 0 0 1 8 22q-6 6-14 2v14a6 6 0 0 1-12 0V44H20Q8 44 8 32z" fill="#fff"/></svg>
+        <h3>宵の口</h3>
+        <div>
+          <p class="style">ペールエール／アルコール度数 5.0%</p>
+          <p class="price">300ml 700円（税込）</p>
+          <p class="note">柑橘のような香りと、軽い苦み。最初の一杯におすすめです。</p>
+        </div>
+      </div>
+    </div>
+
+    <div id="sakamichi" class="act" style="--bg: #ff6f59">
+      <div class="wrap">
+        <svg viewBox="0 0 100 130" aria-hidden="true"><path d="M14 24H86L76 126H24z" fill="#fff"/><path d="M20 42H80L72 120H28z" fill="#ffb01f"/><path d="M8 32a14 14 0 0 1 16-18a18 18 0 0 1 32-4a16 16 0 0 1 24 8a12 12 0 0 1 8 22q-6 6-14 2v14a6 6 0 0 1-12 0V44H20Q8 44 8 32z" fill="#fff"/></svg>
+        <h3>坂道</h3>
+        <div>
+          <p class="style">IPA／アルコール度数 6.5%</p>
+          <p class="price">300ml 800円（税込）</p>
+          <p class="note">ホップをたっぷり使った、苦みの強い一本。揚げ物によく合います。</p>
+        </div>
+      </div>
+    </div>
+
+    <div id="asagiri" class="act" style="--bg: #a9dcff">
+      <div class="wrap">
+        <svg viewBox="0 0 100 130" aria-hidden="true"><path d="M14 24H86L76 126H24z" fill="#fff"/><path d="M20 42H80L72 120H28z" fill="#ffe48a"/><path d="M8 32a14 14 0 0 1 16-18a18 18 0 0 1 32-4a16 16 0 0 1 24 8a12 12 0 0 1 8 22q-6 6-14 2v14a6 6 0 0 1-12 0V44H20Q8 44 8 32z" fill="#fff"/></svg>
+        <h3>朝霧</h3>
+        <div>
+          <p class="style">ヴァイツェン（小麦のビール）／アルコール度数 4.5%</p>
+          <p class="price">300ml 700円（税込）</p>
+          <p class="note">バナナを思わせる甘い香りで、苦みは控えめ。白くにごった見た目が名前の由来です。</p>
+        </div>
+      </div>
+    </div>
+
+    <div id="shingetsu" class="act dark" style="--bg: #0d1f45">
+      <div class="wrap">
+        <svg viewBox="0 0 100 130" aria-hidden="true"><path d="M14 24H86L76 126H24z" fill="#fff"/><path d="M20 42H80L72 120H28z" fill="#4a2414"/><path d="M8 32a14 14 0 0 1 16-18a18 18 0 0 1 32-4a16 16 0 0 1 24 8a12 12 0 0 1 8 22q-6 6-14 2v14a6 6 0 0 1-12 0V44H20Q8 44 8 32z" fill="#fff"/></svg>
+        <h3>新月</h3>
+        <div>
+          <p class="style">スタウト（黒ビール）／アルコール度数 6.0%</p>
+          <p class="price">300ml 800円（税込）</p>
+          <p class="note">焙煎した麦の、コーヒーのような香ばしさ。食後にゆっくりどうぞ。</p>
+        </div>
+      </div>
+    </div>
+
+    <div id="quiz">
+      <form class="wrap">
+        <h3>3問でわかる、好みのビール診断</h3>
+        <p class="lead">気分に近いものを選ぶと、4種類の中からおすすめの1杯がわかります。</p>
+
+        <fieldset>
+          <legend>1. どんな味が好きですか？</legend>
+          <div class="choices">
+            <label><input type="radio" name="q1" value="yoinokuchi" required>さわやかで軽い</label>
+            <label><input type="radio" name="q1" value="sakamichi">しっかり苦い</label>
+            <label><input type="radio" name="q1" value="asagiri">苦みが少なく甘い香り</label>
+            <label><input type="radio" name="q1" value="shingetsu">コーヒーのように香ばしい</label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>2. いっしょに食べるなら？</legend>
+          <div class="choices">
+            <label><input type="radio" name="q2" value="sakamichi" required>からあげやポテト</label>
+            <label><input type="radio" name="q2" value="shingetsu">チョコレート</label>
+            <label><input type="radio" name="q2" value="yoinokuchi">枝豆やサラダ</label>
+            <label><input type="radio" name="q2" value="asagiri">フルーツやチーズ</label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>3. フェスでいちばん好きな時間は？</legend>
+          <div class="choices">
+            <label><input type="radio" name="q3" value="asagiri" required>朝、開場したばかりの会場</label>
+            <label><input type="radio" name="q3" value="sakamichi">昼、盛り上がりの真っ最中</label>
+            <label><input type="radio" name="q3" value="yoinokuchi">夕方、風が涼しいころ</label>
+            <label><input type="radio" name="q3" value="shingetsu">夜、終わったあとの余韻</label>
+          </div>
+        </fieldset>
+
+        <button type="submit">診断する</button>
+
+        <div id="result" tabindex="-1" hidden>
+          <svg viewBox="0 0 100 130" aria-hidden="true"></svg>
+          <div>
+            <p>あなたにおすすめの1杯は</p>
+            <p class="name"></p>
+            <p class="reason"></p>
+            <a>このビールの説明を見る</a>
+          </div>
+        </div>
+      </form>
+    </div>
+
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+    <h2>よくある質問</h2>
+    <dl>
+      <div><dt>予約は必要ですか？</dt>
+      <dd>4名までは予約なしで入れます。5名以上の場合は、前日までにお電話<span class="nowrap">（<a class="tel" href="tel:00000000000">000-0000-0000</a>）</span>ください。</dd></div>
+
+      <div><dt>醸造所の見学はできますか？</dt>
+      <dd>毎週土曜の14時から、30分ほどの見学を行っています。無料ですが、前日までに電話<span class="nowrap">（<a class="tel" href="tel:00000000000">000-0000-0000</a>）</span>で予約が必要です。</dd></div>
+
+      <div><dt>食事はできますか？</dt>
+      <dd>からあげ、ポテト、枝豆などの軽いおつまみがあります。食べ物の持ち込みもできます。</dd></div>
+
+      <div><dt>ビールは持ち帰れますか？</dt>
+      <dd>4種類とも瓶（330ml）で販売しています。どれも1本600円（税込）です。要冷蔵のため、保冷バッグがあると安心です。</dd></div>
+
+      <div><dt>お酒を飲まない人や子どもも入れますか？</dt>
+      <dd>はい。自家製ジンジャーエールなど、ノンアルコールの飲み物もあります。</dd></div>
+
+      <div><dt>車で行ってもいいですか？</dt>
+      <dd>駐車場は3台分あります。運転する方にはお酒をお出しできません。</dd></div>
+    </dl>
+  </div>
+  </section>
+
+  <section id="access">
+    <div class="wrap">
+    <h2>アクセス</h2>
+    <dl class="ticket">
+      <div>
+      <dt>住所</dt>
+      <dd class="big">月見県月見市坂上町1-2-3</dd>
+      <dt>行き方</dt>
+      <dd>月見坂駅の東口から徒歩8分。駅前の坂を上り、左手に見える白壁の蔵が目印です。</dd>
+      <dt>電話</dt>
+      <dd class="big"><a class="tel" href="tel:00000000000">000-0000-0000</a></dd>
+      </div>
+      <div>
+      <dt>営業時間</dt>
+      <dd class="big">水曜〜金曜 16:00〜21:00<br>土曜・日曜 12:00〜20:00</dd>
+      <dt>定休日</dt>
+      <dd class="big">月曜・火曜</dd>
+      </div>
+    </dl>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">
+  <p>お酒は20歳になってから。飲酒運転は法律で禁じられています。</p>
+  <p>このサイトの醸造所は架空のものです。</p>
+</div></footer>
+
+<script>
+  // 好み診断：選んだ回数がいちばん多いビールをすすめる。3問とも違うときは1問目（味）を優先
+  const reasons = {
+    yoinokuchi: '軽やかに楽しみたいあなたには、柑橘のような香りのペールエールを。',
+    sakamichi: '飲みごたえがほしいあなたには、ホップの苦みが強いIPAを。',
+    asagiri: 'やさしい味が好きなあなたには、甘い香りで苦み控えめのヴァイツェンを。',
+    shingetsu: 'ゆっくり味わいたいあなたには、焙煎した麦が香ばしいスタウトを。'
+  };
+  const form = document.querySelector('#quiz form');
+  const result = document.getElementById('result');
+
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const data = new FormData(form);
+    const [a, b, c] = ['q1', 'q2', 'q3'].map((q) => data.get(q));
+    const pick = b === c ? b : a;
+
+    const beer = document.getElementById(pick);
+    result.style.setProperty('--bg', beer.style.getPropertyValue('--bg'));
+    result.classList.toggle('dark', beer.classList.contains('dark'));
+    result.querySelector('svg').innerHTML = beer.querySelector('svg').innerHTML;
+    result.querySelector('.name').textContent = beer.querySelector('h3').textContent;
+    result.querySelector('.reason').textContent = reasons[pick];
+    result.querySelector('a').href = '#' + pick;
+    result.hidden = false;
+    result.focus({ preventScroll: true });
+    result.scrollIntoView({ block: 'nearest' });
+  });
+
+  // 答えを変えたら、前の結果は消す
+  form.addEventListener('change', () => { result.hidden = true; });
+</script>
+</body>
+</html>
